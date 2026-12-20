@@ -13,8 +13,7 @@
   "require": {
     "php": ">=8.5",
     "spriebsch/timestamp": "^1.1",
-    "spriebsch/uuid": "^2.1",
-    "spriebsch/filesystem": "^1.0"
+    "spriebsch/uuid": "^2.1"
   },
   "autoload": {
     "classmap": [

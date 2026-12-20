@@ -2,6 +2,22 @@
 
 namespace spriebsch\DomainEvent;
 
+/**
+ * @phpstan-type InterfacePayload array{type: 'interface', value: string}|array{type: 'secondInterface', value: int}
+ * @phpstan-type EventPayload array{
+ *     id: string, bool: bool, string: string, int: int, float: float, array: array<mixed>,
+ *     enum: 'A'|'B', backedEnum: string,
+ *     valueObject: array{
+ *         bool: bool, string: string, int: int, float: float, array: array<int, string>,
+ *         enum: 'A'|'B', backedEnum: string, nestedValueObject: array{string: string}
+ *     },
+ *     nullableTest: array{
+ *         bool: ?bool, string: ?string, int: ?int, float: ?float, array: array<int, string>|null,
+ *         enum: 'A'|'B'|null, backedEnum: ?string
+ *     },
+ *     someInterface: InterfacePayload, secondInterfaceImplementation: InterfacePayload
+ * }
+ */
 #[MapToTopic('spriebsch.domainEvent.test.complex')]
 final readonly class ComplexEvent implements TestEvent
 {
@@ -25,6 +41,7 @@ final readonly class ComplexEvent implements TestEvent
         private SomeInterface   $secondInterfaceImplementation,
     ) {}
 
+    /** @return EventPayload */
     public function asArray(): array
     {
         $value = $this->valueObject;
@@ -71,6 +88,7 @@ final readonly class ComplexEvent implements TestEvent
             throw new \InvalidArgumentException('Expected an object payload');
         }
 
+        /** @var EventPayload $data */
         $value = $data['valueObject'];
         $nullable = $data['nullableTest'];
 
@@ -107,14 +125,17 @@ final readonly class ComplexEvent implements TestEvent
         );
     }
 
+    /** @return InterfacePayload */
     private static function interfaceAsArray(SomeInterface $value): array
     {
         return match (true) {
             $value instanceof ImplementsInterface => ['type' => 'interface', 'value' => $value->value()],
             $value instanceof SecondInterfaceImplementation => ['type' => 'secondInterface', 'value' => $value->value()],
+            default => throw new \InvalidArgumentException('Unsupported implementation: ' . $value::class),
         };
     }
 
+    /** @param InterfacePayload $data */
     private static function interfaceFromArray(array $data): SomeInterface
     {
         return match ($data['type']) {

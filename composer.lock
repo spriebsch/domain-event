@@ -4,50 +4,8 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4ec8c9b68671f3b74e0a930be98a9f91",
+    "content-hash": "def5b43186bca6e3b00298f0224aba0b",
     "packages": [
-        {
-            "name": "spriebsch/filesystem",
-            "version": "1.0.8",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/spriebsch/filesystem.git",
-                "reference": "90c5a81b2e7dfbf4aa9405afebd6e0ea89a73180"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/spriebsch/filesystem/zipball/90c5a81b2e7dfbf4aa9405afebd6e0ea89a73180",
-                "reference": "90c5a81b2e7dfbf4aa9405afebd6e0ea89a73180",
-                "shasum": ""
-            },
-            "require": {
-                "php": "^8.3"
-            },
-            "type": "library",
-            "autoload": {
-                "classmap": [
-                    "src"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Stefan Priebsch",
-                    "email": "stefan@priebsch.de",
-                    "homepage": "https://priebsch.de",
-                    "role": "Developer"
-                }
-            ],
-            "description": "Lightweight object-oriented API to the filesystem.",
-            "support": {
-                "issues": "https://github.com/spriebsch/filesystem/issues",
-                "source": "https://github.com/spriebsch/filesystem/tree/1.0.8"
-            },
-            "time": "2026-03-12T15:36:11+00:00"
-        },
         {
             "name": "spriebsch/timestamp",
             "version": "1.1.1",
@@ -142,5 +100,5 @@
         "php": ">=8.5"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
